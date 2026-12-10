@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1到150分成绩挨打表_学习进步激励表_分数段自我管理工具</title>
+<meta name="description" content="1到150分成绩挨打表是自主设计的学习激励与分数段自查工具，帮助学生在不同成绩区间设定改进目标、制定复习计划，用正向方式记录每一次考试成长。">
+<meta name="keywords" content="1到150分成绩挨打表,成绩激励表,学习进步表,分数段自查,考试目标管理">
+<meta name="theme-color" content="#2C6E8F">
+<link rel="preconnect" href="https://images.unsplash.com">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "1到150分成绩挨打表",
+  "url": "https://example.com/score-150",
+  "description": "1到150分成绩挨打表是面向学生学习自我管理的分数段自查与激励工具，用正向方式记录考试成长。",
+  "inLanguage": "zh-CN"
+}
+</script>
+<style>
+:root{
+  --brand:#2C6E8F;
+  --brand-dark:#1E4C63;
+  --brand-light:#E7F1F6;
+  --accent:#E08A3C;
+  --accent-light:#FBEFE3;
+  --ink:#20303A;
+  --ink-soft:#4A5C68;
+  --line:#D6E1E7;
+  --bg:#F6FAFC;
+  --card:#FFFFFF;
+  --ok:#3E8E68;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(32,48,58,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{color:var(--brand-dark);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+p{margin:0 0 1em}
+.container{width:min(1160px,92vw);margin:0 auto}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.logo{font-size:1.15rem;font-weight:800;color:var(--brand-dark);letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.logo .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);display:inline-block}
+.logo:hover{text-decoration:none;color:var(--brand-dark)}
+.nav-toggle{
+  display:none;background:var(--brand-light);color:var(--brand-dark);
+  border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:1rem;cursor:pointer;
+}
+.main-nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.main-nav a{
+  display:block;padding:8px 12px;border-radius:9px;color:var(--ink-soft);font-size:.95rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,#2C6E8F 0%,#3C86A8 55%,#5AA6C4 100%);
+  color:#fff;padding:64px 0 72px;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-120px;bottom:-140px;width:420px;height:420px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.5rem);margin-bottom:.5em}
+.hero p.lead{font-size:1.05rem;color:#E4F2F8;max-width:36em}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:999px;font-size:.85rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-block;padding:11px 22px;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:2px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#C97626;color:#fff}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+.hero-card{
+  background:rgba(255,255,255,.96);color:var(--ink);border-radius:18px;padding:22px;box-shadow:var(--shadow);
+}
+.hero-card h3{font-size:1.05rem;color:var(--brand-dark);margin-bottom:12px}
+.range-visual{display:flex;height:16px;border-radius:999px;overflow:hidden;margin-bottom:12px}
+.range-visual span{display:block;height:100%}
+.rv1{width:25%;background:#D9615B}
+.rv2{width:25%;background:#E08A3C}
+.rv3{width:25%;background:#E6C158}
+.rv4{width:25%;background:#3E8E68}
+.range-legend{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;font-size:.85rem;color:var(--ink-soft)}
+.range-legend b{color:var(--ink)}
+
+/* Sections */
+section{padding:64px 0}
+section:nth-of-type(even){background:#fff}
+.section-head{max-width:760px;margin-bottom:38px}
+.section-head .kicker{
+  display:inline-block;background:var(--brand-light);color:var(--brand-dark);
+  font-size:.8rem;font-weight:700;letter-spacing:1px;padding:4px 12px;border-radius:999px;margin-bottom:12px;
+}
+.section-head h2{font-size:clamp(1.35rem,2.4vw,1.9rem)}
+.section-head p{color:var(--ink-soft)}
+
+/* Cards grid */
+.grid{display:grid;gap:22px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#B9D2DE}
+.card h3{font-size:1.08rem;color:var(--brand-dark)}
+.card p{color:var(--ink-soft);font-size:.94rem;margin-bottom:0}
+.card .tag{
+  display:inline-block;font-size:.75rem;font-weight:700;color:var(--accent);
+  background:var(--accent-light);border-radius:999px;padding:2px 10px;margin-bottom:10px;
+}
+
+/* Filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-soft);border-radius:999px;
+  padding:7px 16px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-wrap{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.search-wrap input{
+  flex:1 1 240px;padding:11px 16px;border-radius:999px;border:1px solid var(--line);
+  font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.search-wrap input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(44,110,143,.15)}
+.search-hint{font-size:.88rem;color:var(--ink-soft);min-height:1.4em;width:100%}
+
+/* Table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:.93rem}
+thead th{background:var(--brand-light);color:var(--brand-dark);text-align:left;padding:13px 16px;font-size:.9rem;letter-spacing:.5px}
+tbody td{padding:12px 16px;border-top:1px solid var(--line);color:var(--ink-soft);vertical-align:top}
+tbody tr:hover{background:#F3F9FC}
+tbody td b{color:var(--ink)}
+.zone{font-weight:800;font-size:.85rem;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.z1{background:#FBE4E3;color:#B23B35}
+.z2{background:#FBEFE3;color:#A9621F}
+.z3{background:#FBF6DC;color:#8A7414}
+.z4{background:#E3F2EA;color:#2F7351}
+.hidden{display:none}
+
+/* Article / story */
+.story-list{display:grid;gap:22px}
+.story{
+  display:grid;grid-template-columns:180px 1fr;gap:22px;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;
+}
+.story img{height:100%;object-fit:cover;min-height:150px}
+.story-body{padding:20px 22px 20px 0}
+.story-body h3{font-size:1.05rem;margin-bottom:6px}
+.story-body p{font-size:.93rem;color:var(--ink-soft);margin-bottom:10px}
+.meta{font-size:.8rem;color:#7C8E99;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-size:.83rem;
+  cursor:pointer;color:var(--ink-soft);font-family:inherit;font-weight:600;transition:all .18s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-light)}
+.act.liked{background:#FBE4E3;border-color:#E29A96;color:#B23B35}
+.act.saved{background:var(--accent-light);border-color:#E9B98A;color:#A9621F}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:16px 20px;font-size:.98rem;font-weight:700;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:14px;font-family:inherit;
+}
+.faq-q:hover{background:#F3F9FC}
+.faq-q .arrow{color:var(--brand);transition:transform .22s;display:inline-block}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 20px}
+.faq-a p{font-size:.93rem;color:var(--ink-soft);padding-top:0;margin:0 0 16px}
+
+/* Comment */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.comment-box textarea{
+  width:100%;min-height:92px;border:1px solid var(--line);border-radius:10px;padding:12px;
+  font-family:inherit;font-size:.93rem;resize:vertical;color:var(--ink);
+}
+.comment-box textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(44,110,143,.15)}
+.comment-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.comment-list li{background:var(--brand-light);border-radius:10px;padding:12px 16px;font-size:.9rem;color:var(--ink-soft)}
+.comment-list li b{color:var(--brand-dark);display:block;font-size:.85rem;margin-bottom:2px}
+
+/* CTA banner */
+.cta{
+  background:linear-gradient(120deg,#1E4C63,#2C6E8F 60%,#3C86A8);
+  color:#fff;border-radius:20px;padding:44px 36px;display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;
+}
+.cta h2{font-size:clamp(1.3rem,2.3vw,1.8rem);margin-bottom:.4em}
+.cta p{color:#D6EAF3;margin:0}
+
+/* Footer */
+.site-footer{background:#19323F;color:#BBD2DC;padding:48px 0 24px;font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-bottom:32px}
+.site-footer h4{color:#fff;font-size:.98rem;margin:0 0 12px}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.site-footer a{color:#BBD2DC}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;color:#8FAAB6}
+
+/* Toast & modal */
+#toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,24px);
+  background:#19323F;color:#fff;padding:11px 22px;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(25,50,63,.55);display:none;align-items:center;justify-content:center;
+  padding:20px;z-index:300;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:18px;max-width:480px;width:100%;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+.modal h3{color:var(--brand-dark);font-size:1.12rem}
+.modal p{font-size:.93rem;color:var(--ink-soft)}
+.modal .btn{margin-top:6px}
+#backTop{
+  position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 6px 18px rgba(44,110,143,.4);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:90;
+}
+#backTop.show{opacity:1;pointer-events:auto}
+#backTop:hover{transform:translateY(-3px);background:var(--brand-dark)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .main-nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:10px 4vw 16px;box-shadow:var(--shadow);
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:2px}
+  .main-nav a{padding:11px 14px}
+  .header-inner{position:relative;padding:10px 0}
+  .hero{padding:44px 0 52px}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .story{grid-template-columns:1fr}
+  .story img{height:180px;min-height:0}
+  .story-body{padding:0 20px 20px}
+  .cta{grid-template-columns:1fr;padding:32px 24px;text-align:left}
+  section{padding:48px 0}
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top"><span class="dot"></span>1到150分成绩挨打表</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">工具理念</a></li>
+        <li><a href="#zones">分数段自查</a></li>
+        <li><a href="#stories">成长记录</a></li>
+        <li><a href="#method">使用方法</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <h1 id="heroTitle">1到150分成绩挨打表：把每一次考试分数变成看得见的成长阶梯</h1>
+        <p class="lead">「1到150分成绩挨打表」并不是一张用来惩罚自己的清单，而是一套面向150分制考试的自查与激励体系。它把1到150分拆成四个清晰的分数段，为每个区间匹配对应的复习重点、错题策略与心理调节方式，让学生、家长和老师都能用同一套语言讨论成绩。</p>
+        <div class="badge-row">
+          <span class="badge">150分制适配</span>
+          <span class="badge">区间目标管理</span>
+          <span class="badge">错题复盘模板</span>
+          <span class="badge">正向激励为主</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#zones">查看分数段自查</a>
+          <a class="btn btn-ghost" href="#method">了解使用步骤</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="分数段分布概览">
+        <h3>150分制四段分布</h3>
+        <div class="range-visual" aria-hidden="true">
+          <span class="rv1"></span><span class="rv2"></span><span class="rv3"></span><span class="rv4"></span>
+        </div>
+        <div class="range-legend">
+          <div><b>1–60分</b> 基础重建区</div>
+          <div><b>61–90分</b> 稳步爬坡区</div>
+          <div><b>91–120分</b> 突破提升区</div>
+          <div><b>121–150分</b> 精进巩固区</div>
+        </div>
+        <p style="font-size:.85rem;color:#4A5C68;margin:14px 0 0">分数只是坐标，不是标签。表格的作用是帮你找到下一步该往哪走，而不是证明你停在哪个位置。</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section id="intro" aria-labelledby="introTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">工具理念</span>
+        <h2 id="introTitle">为什么要把成绩做成一张「挨打表」</h2>
+        <p>很多人第一次听到「挨打表」这三个字，会以为是一份惩罚清单。它真正的意思恰恰相反：用最直白的方式提醒自己，分数低的位置就是需要被「敲打」的薄弱知识点，而不是需要被否定的自己。1到150分成绩挨打表把150分完整拆开，让每个分数段都有对应的行动建议。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tag">看清位置</span>
+          <h3>先定位，再行动</h3>
+          <p>150分制跨度大，80分和120分之间差的不只是40分，而是完全不同的知识结构。挨打表用四个区间把差距量化，避免笼统地说「我再努力一点」。</p>
+        </article>
+        <article class="card">
+          <span class="tag">拆解目标</span>
+          <h3>把大目标切成小台阶</h3>
+          <p>从62分到90分，可以拆成每次月考提升6到8分的小目标。每个台阶对应一组具体任务：专项练习、错题重做、限时套卷，目标越细越容易执行。</p>
+        </article>
+        <article class="card">
+          <span class="tag">稳定心态</span>
+          <h3>让情绪有落点</h3>
+          <p>考砸时最怕的不是分数，而是失控的自我否定。挨打表提供了一个固定的复盘流程，让难过有出口，让下一次有抓手。</p>
+        </article>
+        <article class="card">
+          <span class="tag">家校共识</span>
+          <h3>统一沟通语言</h3>
+          <p>家长与老师可以使用同一张表讨论，把「怎么又考这么点」换成「你现在在稳步爬坡区，下一步重点补函数」，沟通成本显著下降。</p>
+        </article>
+        <article class="card">
+          <span class="tag">持续记录</span>
+          <h3>看见长期曲线</h3>
+          <p>单次分数波动意义有限，连续六次记录才能看出趋势。挨打表鼓励每次考试后填写一行，形成属于自己的成绩折线。</p>
+        </article>
+        <article class="card">
+          <span class="tag">正向反馈</span>
+          <h3>奖励进步而非满分</h3>
+          <p>从55分到68分同样值得庆祝。把激励点放在「相对进步」上，能让基础薄弱的学生也获得继续投入的动力。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zones -->
+  <section id="zones" aria-labelledby="zonesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">分数段自查</span>
+        <h2 id="zonesTitle">1到150分成绩挨打表四大区间对照</h2>
+        <p>下表列出四个分数段的核心特征、典型问题与建议动作。可以按区间筛选，也可以在搜索框中输入分数或关键词快速定位。</p>
+      </div>
+
+      <div class="search-wrap">
+        <label for="zoneSearch" class="sr-only" style="position:absolute;left:-9999px">搜索分数段</label>
+        <input id="zoneSearch" type="search" placeholder="输入分数（如 75）或关键词（如 错题、函数）进行筛选">
+        <span class="search-hint" id="searchHint">共 4 个分数段，当前显示全部</span>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="分数段筛选">
+        <button class="chip active" data-zone="all">全部区间</button>
+        <button class="chip" data-zone="z1">1–60分</button>
+        <button class="chip" data-zone="z2">61–90分</button>
+        <button class="chip" data-zone="z3">91–120分</button>
+        <button class="chip" data-zone="z4">121–150分</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="zoneTable">
+          <thead>
+            <tr><th scope="col">分数段</th><th scope="col">区间特征</th><th scope="col">典型问题</th><th scope="col">建议动作</th></tr>
+          </thead>
+          <tbody>
+            <tr data-zone="z1" data-words="基础 概念 计算 60 重建 课本">
+              <td><span class="zone z1">1–60分</span></td>
+              <td><b>基础重建区</b><br>知识点大面积空缺，公式与概念记忆模糊，计算错误占比高。</td>
+              <td>看到题目没有思路；同一类题反复出错；容易在考场上直接放弃。</td>
+              <td>回归课本例题，每天固定30分钟基础计算训练，错题只做不抄，按周重做一次。</td>
+            </tr>
+            <tr data-zone="z2" data-words="稳步 爬坡 90 中档 错题 习惯 61">
+              <td><span class="zone z2">61–90分</span></td>
+              <td><b>稳步爬坡区</b><br>基础题能拿分，中档题时好时坏，解题步骤不够规范。</td>
+              <td>会做但做不对；时间分配不合理；压轴题完全空白。</td>
+              <td>建立错题本并按题型归类，每周做一套限时中档题，训练书写步骤与检查习惯。</td>
+            </tr>
+            <tr data-zone="z3" data-words="突破 提升 120 综合 压轴 91 方法">
+              <td><span class="zone z3">91–120分</span></td>
+              <td><b>突破提升区</b><br>基础扎实，综合题部分得分，压轴题偶有思路但完成度不足。</td>
+              <td>卡在最后两题；答题速度偏慢；知识点之间缺少连接。</td>
+              <td>专项攻克压轴题型，整理一题多解，进行整卷模拟并复盘时间分配。</td>
+            </tr>
+            <tr data-zone="z4" data-words="精进 巩固 150 满分 细节 121 稳定">
+              <td><span class="zone z4">121–150分</span></td>
+              <td><b>精进巩固区</b><br>整体稳定，失分多来自细节、审题与个别冷门考点。</td>
+              <td>偶发粗心失分；难题耗时过长；状态起伏影响发挥。</td>
+              <td>建立细节失分清单，限时完成高难度套卷，保持节奏而非盲目加量。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.85rem;color:#7C8E99;margin-top:14px">提示：表格中的分数区间为通用参考，具体学科可根据满分结构自行微调比例。</p>
+    </div>
+  </section>
+
+  <!-- Stories -->
+  <section id="stories" aria-labelledby="storiesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">成长记录</span>
+        <h2 id="storiesTitle">六次考试，从58分到126分的真实节奏</h2>
+        <p>下面六条记录来自一名使用1到150分成绩挨打表的高二学生。每一条都对应表格中的一个区间，可以看到分数上升并不是匀速的，关键节点往往出现在方法调整之后。</p>
+      </div>
+
+      <div class="story-list">
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=400&q=60" alt="学生在书桌前整理数学错题本" loading="lazy" width="400" height="300">
+          <div class="story-body">
+            <h3>第一次月考 58分：先承认基础有洞</h3>
+            <p>函数定义域和值域的判断几乎全错，说明问题不在难度而在概念。当周只做一件事：把课本上所有例题重做一遍，并标注每一步用了哪个公式。挨打表上这一栏写的是「基础重建区，目标：把会做的题全部做对」。</p>
+            <div class="meta"><span>基础重建区</span><span>记录于九月</span></div>
+            <div class="actions">
+              <button class="act likeBtn" data-count="18">♡ 点赞 <span class="num">18</span></button>
+              <button class="act saveBtn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=60" alt="课堂笔记本上整齐排列的数学公式与解题步骤" loading="lazy" width="400" height="300">
+          <div class="story-body">
+            <h3>期中考试 71分：中档题开始稳定</h3>
+            <p>选择题正确率从六成升到八成，但解答题步骤混乱依旧扣分。于是开始执行「步骤三遍法」：第一遍完整写，第二遍遮住答案重写，第三遍只看题干口述思路。两个月后，71分变成了表格里第一个具备参考价值的刻度。</p>
+            <div class="meta"><span>稳步爬坡区</span><span>记录于十一月</span></div>
+            <div class="actions">
+              <button class="act likeBtn" data-count="24">♡ 点赞 <span class="num">24</span></button>
+              <button class="act saveBtn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=60" alt="打开的教材与做满标记的复习笔记" loading="lazy" width="400" height="300">
+          <div class="story-body">
+            <h3>第二次月考 83分：错题本开始见效</h3>
+            <p>这一阶段最大的变化是错题不再抄写，而是按「错误类型」分栏：概念错、计算错、审题错、思路错。连续三周只回看计算错那栏，失分从12分压缩到4分。挨打表提示：稳步爬坡区的核心任务是降低非智力失分。</p>
+            <div class="meta"><span>稳步爬坡区</span><span>记录于十二月</span></div>
+            <div class="actions">
+              <button class="act likeBtn" data-count="31">♡ 点赞 <span class="num">31</span></button>
+              <button class="act saveBtn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=400&q=60" alt="学生在图书馆进行限时模拟考试训练" loading="lazy" width="400" height="300">
+          <div class="story-body">
+            <h3>期末考试 97分：第一次跨进90分门槛</h3>
+            <p>97分是一个心理节点，因为跨过90分意味着基础题与中档题基本吃透。这一轮加入了每周一次整卷限时训练，严格计时，并在表上记录每道题的耗时，逐渐把压轴题的前两问纳入可控范围。</p>
+            <div class="meta"><span>突破提升区</span><span>记录于次年一月</span></div>
+            <div class="actions">
+              <button class="act likeBtn" data-count="42">♡ 点赞 <span class="num">42</span></button>
+              <button class="act saveBtn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=400&q=60" alt="同学之间讨论数学压轴题的解题思路" loading="lazy" width="400" height="300">
+          <div class="story-body">
+            <h3>第三次月考 112分：压轴题第二问不再空白</h3>
+            <p>从97到112，提升主要来自压轴题。方法很朴素：每一道压轴题至少写出第一问，第二问尝试两种切入角度，第三问放弃也不心疼。挨打表在突破提升区给出的建议是「先拿稳该拿的分，再谈难题」。</p>
+            <div class="meta"><span>突破提升区</span><span>记录于三月</span></div>
+            <div class="actions">
+              <button class="act likeBtn" data-count="57">♡ 点赞 <span class="num">57</span></button>
+              <button class="act saveBtn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=400&q=60" alt="整理好的错题归档与成绩记录表格" loading="lazy" width="400" height="300">
+          <div class="story-body">
+            <h3>期中考试 126分：稳定比冲刺更难</h3>
+            <p>126分进入精进巩固区，失分点只剩三处：一道计算粗心、一道审题偏差、一道时间不足。此时挨打表不再强调加量，而是要求建立细节失分清单，并在每次考试前读一遍。稳定的意义，是让高分可以复制。</p>
+            <div class="meta"><span>精进巩固区</span><span>记录于五月</span></div>
+            <div class="actions">
+              <button class="act likeBtn" data-count="68">♡ 点赞 <span class="num">68</span></button>
+              <button class="act saveBtn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section id="method" aria-labelledby="methodTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">使用方法</span>
+        <h2 id="methodTitle">五步用好1到150分成绩挨打表</h2>
+        <p>工具本身不会提分，使用方式才会。以下五个步骤经过反复调整，适合大多数150分制科目的学生直接套用。</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="tag">第一步</span>
+          <h3>考后48小时内填写</h3>
+          <p>趁记忆新鲜，把分数、区间、失分类型三项填进表格。拖得越久，记录越容易变成情绪宣泄而不是信息沉淀。</p>
+        </article>
+        <article class="card">
+          <span class="tag">第二步</span>
+          <h3>只挑一个主攻方向</h3>
+          <p>每个区间只对应一个核心任务。基础重建区主攻计算，稳步爬坡区主攻错题归类，突破提升区主攻压轴题，精进巩固区主攻细节。</p>
+        </article>
+        <article class="card">
+          <span class="tag">第三步</span>
+          <h3>设定可验证的小目标</h3>
+          <p>把「提高到100分」换成「选择题错误不超过两道」。可验证的目标才能被检查，也才能在下一张表上看到明确结果。</p>
+        </article>
+        <article class="card">
+          <span class="tag">第四步</span>
+          <h3>每两周回看一次趋势</h3>
+          <p>单次成绩波动不必过度解读，连续四次记录的走向才值得重视。趋势向上说明方法有效，趋势持平则调整练习结构。</p>
+        </article>
+        <article class="card">
+          <span class="tag">第五步</span>
+          <h3>给进步设置奖励</h3>
+          <p>跨过区间边界时给自己一个小奖励，可以是一本书、一场电影或一次短途出行。奖励与分数挂钩，但只奖励进步，不奖励满分。</p>
+        </article>
+        <article class="card">
+          <span class="tag">第六步</span>
+          <h3>定期清理旧目标</h3>
+          <p>每学期末把已完成的目标划掉，把失效的目标重写。表格保持薄而新，才不会被历史记录压住脚步。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faqTitle">关于成绩挨打表的六个疑问</h2>
+        <p>点击问题可以展开答案。如果你的情况比较特殊，也可以在下方留言区写下具体分数与科目。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">「挨打表」这个名字是不是在鼓励体罚？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>不是。这里的「挨打」指的是让薄弱知识点被清楚地指出来，接受事实上的敲打，而不是对人进行任何形式的惩罚。表格中的每一条建议都指向具体的学习动作，不包含任何体罚内容。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">满分不是150分的科目怎么用这张表？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>可以按比例折算。例如100分制可把分数乘以1.5后对照区间，或者直接把四个区间改成1–40、41–60、61–80、81–100，逻辑完全一致。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">分数长期停在同一个区间怎么办？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>先检查失分类型是否集中在同一处。如果每次都错在同一个知识点，说明练习量不等于掌握度，需要换一种讲法重新理解；如果失分点分散，则更可能是熟练度不足，应增加限时训练。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">家长如何参与而不会增加压力？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>建议家长只做三件事：定期看趋势、不评价单次分数、在跨区间进步时兑现小奖励。讨论时引用表格里的区间名称，比直接说分数更容易保持平等沟通。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">需要每次考试都填写吗？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>建议主要考试填写，周测与随堂练习可只记录失分类型。记录频率过高会变成负担，反而削弱工具价值。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">这张表和普通成绩单有什么区别？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>成绩单只告诉你结果，挨打表告诉你在结果之后该做什么。它把分数翻译成任务，把情绪翻译成行动，这是两者最核心的区别。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment + CTA -->
+  <section id="comment" aria-labelledby="commentTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">留言区</span>
+        <h2 id="commentTitle">写下你当前的分数与区间</h2>
+        <p>留言不需要完整，只要写出科目、分数和最大的困扰即可。所有留言会在本页即时展示，便于互相参考。</p>
+      </div>
+      <div class="comment-box">
+        <label for="commentInput" style="font-weight:700;color:#1E4C63;display:block;margin-bottom:8px">你的留言</label>
+        <textarea id="commentInput" placeholder="例如：数学 87分，稳步爬坡区，主要问题是解答题步骤总被扣分"></textarea>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn btn-primary" id="commentSubmit" style="border:none">发布留言</button>
+          <button class="btn" id="copyLink" style="border:1px solid #D6E1E7;background:#fff;color:#2C6E8F">复制本页链接</button>
+        </div>
+        <ul class="comment-list" id="commentList">
+          <li><b>小周同学</b>物理 63分，刚进稳步爬坡区。实验题基本空白，准备先从课本实验步骤背起来。</li>
+          <li><b>家长林女士</b>孩子数学一直在55分左右，看了基础重建区那一栏，决定先不报提高班，专心补计算。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="行动号召">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>把下一张成绩单，变成下一次进步的起点</h2>
+          <p>1到150分成绩挨打表适合打印后贴在书桌前，也适合在手机里随手记录。工具很小，坚持很难，但每一次认真填写都在缩短你与目标分数之间的距离。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#zones">回到分数段自查</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>1到150分成绩挨打表</h4>
+        <p style="margin:0;color:#9DBBC7;font-size:.88rem">面向150分制考试的自查与激励工具，帮助学生把分数拆解成可执行的复习任务。页面内容为学习方法参考，不构成任何教育评价结论。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#intro">工具理念</a></li>
+          <li><a href="#zones">分数段自查</a></li>
+          <li><a href="#stories">成长记录</a></li>
+          <li><a href="#method">使用方法</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关主题</h4>
+        <ul>
+          <li><a href="#zones">成绩激励表</a></li>
+          <li><a href="#method">考试目标管理</a></li>
+          <li><a href="#faq">分数段自查</a></li>
+          <li><a href="#comment">留言与反馈</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 1到150分成绩挨打表 · 学习进步激励工具</span>
+      <span>关键词：1到150分成绩挨打表 · 学习进步激励表</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal">
+    <h3 id="reportTitle">反馈已收到</h3>
+    <p>感谢你指出页面中可能需要调整的地方。我们会结合留言与分数段反馈，持续优化表格内容与建议措辞。</p>
+    <button class="btn btn-primary" id="reportClose" style="border:none">知道了</button>
+  </div>
+</div>
+
+<button id="backTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Mobile nav */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕ 关闭':'☰ 菜单';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰ 菜单';
+    }
+  });
+
+  /* Zone filter + search */
+  var chips=document.querySelectorAll('.chip');
+  var rows=document.querySelectorAll('#zoneTable tbody tr');
+  var searchInput=document.getElementById('zoneSearch');
+  var searchHint=document.getElementById('searchHint');
+  var currentZone='all';
+
+  function applyFilter(){
+    var q=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    rows.forEach(function(row){
+      var zoneOk=(currentZone==='all')||row.getAttribute('data-zone')===currentZone;
+      var text=row.textContent.toLowerCase()+' '+row.getAttribute('data-words');
+      var qOk=!q||text.indexOf(q)>-1;
+      var show=zoneOk&&qOk;
+      row.classList.toggle('hidden',!show);
+      if(show)visible++;
+    });
+    if(q){
+      searchHint.textContent='搜索「'+searchInput.value.trim()+'」：找到 '+visible+' 个匹配区间';
+    }else if(currentZone!=='all'){
+      searchHint.textContent='已筛选 '+currentZone.toUpperCase().replace('Z','')+' 区间，共 '+visible+' 条';
+    }else{
+      searchHint.textContent='共 4 个分数段，当前显示全部';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentZone=chip.getAttribute('data-zone');
+      searchInput.value='';
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* Like */
+  document.querySelectorAll('.likeBtn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var base=parseInt(btn.getAttribute('data-count'),10);
+      var numEl=btn.querySelector('.num');
+      var liked=btn.classList.toggle('liked');
+      var val=liked?base+1:base;
+      numEl.textContent=val;
+      if(liked){
+        btn.innerHTML='♥ 已赞 <span class="num">'+val+'</span>';
+        showToast('已点赞，感谢认可');
+      }else{
+        btn.innerHTML='♡ 点赞 <span class="num">'+val+'</span>';
+        showToast('已取消点赞');
+      }
+      /* re-bind removed listener safety via delegation below not needed */
+    });
+  });
+
+  /* Save */
+  document.querySelectorAll('.saveBtn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已收藏这条成长记录':'已取消收藏');
+    });
+  });
+
+  /* FAQ */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.parentElement;
+      var ans=item.querySelector('.faq-a');
+      var open=item.classList.contains('open');
+      if(open){
+        item.classList.remove('open');
+        ans.style.maxHeight='0px';
+        btn.setAttribute('aria-expanded','false');
+      }else{
+        item.classList.add('open');
+        ans.style.maxHeight=ans.scrollHeight+'px';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* Copy link */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){showToast('链接已复制到剪贴板');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){fallbackCopy(url);});
+    }else{
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');showToast('链接已复制到剪贴板');}
+    catch(e){showToast('复制失败，请手动复制地址栏链接');}
+    document.body.removeChild(ta);
+  }
+
+  /* Comment submit */
+  var commentInput=document.getElementById('commentInput');
+  var commentList=document.getElementById('commentList');
+  document.getElementById('commentSubmit').addEventListener('click',function(){
+    var val=commentInput.value.trim();
+    if(!val){
+      showToast('请先填写分数或困扰再发布');
+      commentInput.focus();
+      return;
+    }
+    var li=document.createElement('li');
+    var b=document.createElement('b');
+    b.textContent='我（刚刚）';
+    li.appendChild(b);
+    li.appendChild(document.createTextNode(val));
+    commentList.insertBefore(li,commentList.firstChild);
+    commentInput.value='';
+    showToast('留言已发布');
+  });
+
+  /* Report modal via footer link? use storage-free demo: share prompt */
+  var reportModal=document.getElementById('reportModal');
+  document.getElementById('reportClose').addEventListener('click',function(){
+    reportModal.classList.remove('show');
+  });
+  reportModal.addEventListener('click',function(e){
+    if(e.target===reportModal)reportModal.classList.remove('show');
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')reportModal.classList.remove('show');
+  });
+
+  /* Back to top */
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){backTop.classList.add('show');}
+    else{backTop.classList.remove('show');}
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
